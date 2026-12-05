@@ -36,3 +36,47 @@ def test_menu_lists_labels(monkeypatch, capsys):
     assert "1: First" in out      # assumes the "key: label" format
     assert "2: Second" in out
 
+
+def test_valid_choice_runs_command_once(monkeypatch):
+    cmd = FakeCommand()
+    feed(monkeypatch, ["1", EXIT_KEY])
+    Menu({"1": cmd}).run()
+    assert cmd.calls == 1
+
+
+def test_only_chosen_command_runs(monkeypatch):
+    first, second = FakeCommand(), FakeCommand()
+    feed(monkeypatch, ["2", EXIT_KEY])
+    Menu({"1": first, "2": second}).run()
+    assert (first.calls, second.calls) == (0, 1)
+
+
+def test_repeated_choices(monkeypatch):
+    cmd = FakeCommand()
+    feed(monkeypatch, ["1", "1", "1", EXIT_KEY])
+    Menu({"1": cmd}).run()
+    assert cmd.calls == 3
+
+
+def test_invalid_choice_runs_nothing(monkeypatch, capsys):
+    cmd = FakeCommand()
+    feed(monkeypatch, ["banana", "99", EXIT_KEY])
+    Menu({"1": cmd}).run()
+    assert cmd.calls == 0
+    assert "Invalid" in capsys.readouterr().out   # assumes this wording
+
+
+def test_whitespace_is_stripped(monkeypatch):
+    cmd = FakeCommand()
+    feed(monkeypatch, ["  1  ", EXIT_KEY])
+    Menu({"1": cmd}).run()
+    assert cmd.calls == 1
+
+
+def test_command_error_is_reported_and_loop_continues(monkeypatch, capsys):
+    bad = FakeCommand(error=ValueError("boom"))
+    good = FakeCommand()
+    feed(monkeypatch, ["1", "2", EXIT_KEY])
+    Menu({"1": bad, "2": good}).run()
+    assert "boom" in capsys.readouterr().out
+    assert good.calls == 1    # the menu survived the error
