@@ -1,10 +1,16 @@
 from abc import ABC, abstractmethod
 
 from colour import Color, RGB_equivalence, HSL_equivalence
+from rich.console import Console
+
+
+def show_color(console: Console, color: Color, end: str) -> None:
+    console.print("  ", style=f"on {color.hex_l}", end=end)
 
 
 class OneColorCommand(ABC):
     label: str
+    console: Console = Console()
 
     def execute(self, color=None) -> None:
         if not color:
@@ -18,6 +24,7 @@ class OneColorCommand(ABC):
 
 class TwoColorCommand(ABC):
     label: str
+    console: Console = Console()
 
     def execute(self, color1=None, color2=None) -> None:
         if not color1:
@@ -39,6 +46,7 @@ class ShowAllRepresentations(OneColorCommand):
         ShowHSL().execute(color)
         ShowHex().execute(color)
         ShowWeb().execute(color)
+        show_color(self.console, color, '\n')
 
 
 class ShowRGB(OneColorCommand):
@@ -64,7 +72,7 @@ class ShowHex(OneColorCommand):
     label = "Show color Hex representations"
 
     def run(self, color=None) -> None:
-        print(color.hex)
+        print(color.hex_l)
 
 
 class ShowWeb(OneColorCommand):
@@ -96,14 +104,18 @@ class ShowComplementaryColor(OneColorCommand):
     label = "Show Complementary Color"
 
     def run(self, color=None) -> None:
-        color.hue += 0.5
-        color.hue %= 1
-        ShowHSL().execute(color)
+        copy = Color(color)
+        copy.hue += 0.5
+        copy.hue %= 1
+        show_color(self.console, copy, '\n')
+        ShowHSL().execute(copy)
 
 
 class ShowGradient(TwoColorCommand):
     label = "Show Gradient Color"
 
     def run(self, color1=None, color2=None) -> None:
-        grad = list(color1.range_to(color2, 10))
-        print(grad)
+        grad = list(color1.range_to(color2, 15))
+        for c in grad:
+            show_color(self.console, Color(c), "")
+        print("")
