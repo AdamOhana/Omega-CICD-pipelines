@@ -98,3 +98,10 @@ class ShowComplementaryColor(OneColorCommand):
         color.hue += 0.5
         color.hue %= 1
         ShowHSL().execute(color)
+
+class ShowGradient(TwoColorCommand):
+    label = "Show Gradient Color"
+
+    def run(self, color1=None, color2=None) -> None:
+        grad = list(color1.range_to(color2, 10))
+        print(grad)
