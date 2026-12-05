@@ -19,3 +19,10 @@ def feed(monkeypatch, answers):
     """Fake the user's typing. Always end with EXIT_KEY or the loop never stops."""
     it = iter(answers)
     monkeypatch.setattr("builtins.input", lambda _: next(it))
+
+
+def test_exit_immediately(monkeypatch):
+    cmd = FakeCommand()
+    feed(monkeypatch, [EXIT_KEY])
+    Menu({"1": cmd}).run()
+    assert cmd.calls == 0
