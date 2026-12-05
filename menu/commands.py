@@ -72,3 +72,10 @@ class CheckRGBEquivalence(TwoColorCommand):
         c1 = Color(color1, equality=RGB_equivalence)
         c2 = Color(color2, equality=RGB_equivalence)
         print(c1 == c2)
+
+class CheckHSLEquivalence(TwoColorCommand):
+    label = "Check HSL Equivalence"
+    def run(self, color1=None, color2=None) -> None:
+        c1 = Color(color1, equality=HSL_equivalence)
+        c2 = Color(color2, equality=HSL_equivalence)
+        print(c1 == c2)
