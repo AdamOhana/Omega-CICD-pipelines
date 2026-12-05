@@ -44,7 +44,7 @@ class ShowRBG(OneColorCommand):
     label = "Show color RBG representations"
 
     def run(self, color=None) -> None:
-        result = tuple((round(c*255) for c in color.rgb))
+        result = tuple((round(c * 255) for c in color.rgb))
         print(result)
 
 
@@ -55,8 +55,9 @@ class ShowHSL(OneColorCommand):
         hue = color.hue
         sat = color.saturation
         lum = color.luminance
-        result = (round(hue*360), sat*100, lum*100)
+        result = (round(hue * 360), sat * 100, lum * 100)
         print(result)
+
 
 class ShowHex(OneColorCommand):
     label = "Show color Hex representations"
@@ -64,10 +65,13 @@ class ShowHex(OneColorCommand):
     def run(self, color=None) -> None:
         print(color.hex)
 
+
 class ShowWeb(OneColorCommand):
     label = "Show color web representations (if it exists)"
+
     def run(self, color=None) -> None:
         print(color.web)
+
 
 class CheckRGBEquivalence(TwoColorCommand):
     label = "Check RGB Equivalence"
@@ -77,15 +81,19 @@ class CheckRGBEquivalence(TwoColorCommand):
         c2 = Color(color2, equality=RGB_equivalence)
         print(c1 == c2)
 
+
 class CheckHSLEquivalence(TwoColorCommand):
     label = "Check HSL Equivalence"
+
     def run(self, color1=None, color2=None) -> None:
         c1 = Color(color1, equality=HSL_equivalence)
         c2 = Color(color2, equality=HSL_equivalence)
         print(c1 == c2)
 
+
 class ShowComplementaryColor(OneColorCommand):
     label = "Show Complementary Color"
+
     def run(self, color=None) -> None:
         color.hue += 0.5
         color.hue %= 1
