@@ -86,19 +86,14 @@ class CheckRGBEquivalence(TwoColorCommand):
     label = "Check RGB Equivalence"
 
     def run(self, color1=None, color2=None) -> None:
-        c1 = Color(color1, equality=RGB_equivalence)
-        c2 = Color(color2, equality=RGB_equivalence)
-        print(c1 == c2)
+        print(RGB_equivalence(color1, color2))
 
 
 class CheckHSLEquivalence(TwoColorCommand):
     label = "Check HSL Equivalence"
 
     def run(self, color1=None, color2=None) -> None:
-        c1 = Color(color1, equality=HSL_equivalence)
-        c2 = Color(color2, equality=HSL_equivalence)
-        print(c1 == c2)
-
+        print(HSL_equivalence(color1, color2))
 
 class ShowComplementaryColor(OneColorCommand):
     label = "Show Complementary Color"
@@ -115,7 +110,7 @@ class ShowGradient(TwoColorCommand):
     label = "Show Gradient Color"
 
     def run(self, color1=None, color2=None) -> None:
-        grad = list(color1.range_to(color2, 15))
+        grad = list(color1.range_to(color2, 20))
         for c in grad:
             show_color(self.console, Color(c), "")
         print("")
