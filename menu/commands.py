@@ -9,3 +9,11 @@ class Command(ABC):
     def execute(self):
         pass
 
+
+
+class ShowRBG(Command):
+    label = "Show RBG"
+    def execute(self, color=None) -> None:
+        if not color:
+            color = Color(input("What color do you want? "))
+        print(color.rgb)
