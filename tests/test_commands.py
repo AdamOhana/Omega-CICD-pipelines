@@ -21,6 +21,21 @@ COLORS = [
     ("lightblue", (173, 216, 230), (195, 53, 79), "#add8e6",
      "48;2;173;216;230"),
 ]
+# input, expected output of ShowWeb
+WEB_CASES = [
+    # colors with an exact CSS name: .web prints the name
+    ("red", "red"),
+    ("blue", "blue"),
+    ("black", "black"),
+    ("white", "white"),
+    ("lightblue", "lightblue"),
+    ("#ff0000", "red"),         # a hex input still resolves to its name
+    # colors with no CSS name: .web falls back to hex
+    ("#123456", "#123456"),
+    ("#abcdef", "#abcdef"),
+    ("#010203", "#010203"),
+]
+
 ARGS = "name, rgb, hsl, hex_code, code"
 IDS = [c[0] for c in COLORS]
 
@@ -38,3 +53,18 @@ def test_show_color(name, rgb, hsl, hex_code, code):
     show_color(console, Color(name), "")
     assert code in buffer.getvalue()
 
+@pytest.mark.parametrize(ARGS, COLORS, ids=IDS)
+def test_one_color_execute(monkeypatch, capsys, name, rgb, hsl, hex_code,
+                           code):
+    monkeypatch.setattr("builtins.input", lambda _: name)
+    ShowHex().execute()
+    assert capsys.readouterr().out.strip() == hex_code
+
+
+@pytest.mark.parametrize(ARGS, COLORS, ids=IDS)
+def test_two_colors_execute(monkeypatch, capsys, name, rgb, hsl, hex_code,
+                            code):
+    answers = iter([name, hex_code])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    CheckRGBEquivalence().execute()
+    assert capsys.readouterr().out.strip() == "True"
