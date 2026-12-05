@@ -111,5 +111,34 @@ def test_rgb_equality(capsys, color1, color2, expected_rgb, expected_hsl):
 @pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
 def test_hsl_equality(capsys, color1, color2, expected_rgb, expected_hsl):
     CheckHSLEquivalence().execute(color1, color2)
-    assert capsys.readouterr().out.strip() == expected_hsl
     assert capsys.readouterr().out.strip() == str(expected_hsl)
+
+
+# color, expected rich code for its complement
+COMPLEMENT_CASES = [
+    (Color(hsl=(0.0, 1, 0.5)), "48;2;0;255;255"),  # red     -> cyan
+    (Color(hsl=(1 / 6, 1, 0.5)), "48;2;0;0;255"),  # yellow  -> blue
+    (Color(hsl=(1 / 3, 1, 0.5)), "48;2;255;0;255"),  # lime    -> magenta
+    (Color(hsl=(0.5, 1, 0.5)), "48;2;255;0;0"),  # cyan    -> red
+    (Color(hsl=(2 / 3, 1, 0.5)), "48;2;255;255;0"),  # blue    -> yellow
+    (Color(hsl=(5 / 6, 1, 0.5)), "48;2;0;255;0"),  # magenta -> lime
+    (Color(hsl=(0.25, 0.6, 0.4)), "48;2;102;41;163"),  # mixed, non-primary
+    (Color(hsl=(0.9, 1, 0.5)), "48;2;0;255;102"),  # wraps past 1.0
+    (Color(hsl=(0.1, 0.5, 0.5)), "48;2;64;115;191"),  # wraps the other way
+]
+
+
+@pytest.mark.parametrize("color, complementary", COMPLEMENT_CASES)
+def test_complement_swatch(monkeypatch, color, complementary):
+    console, buffer = make_console()
+    monkeypatch.setattr(ShowComplementaryColor, "console", console)
+    ShowComplementaryColor().run(color)
+    assert complementary in buffer.getvalue()
+
+
+@pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
+def test_gradient_count(monkeypatch, color1, color2, expected_rgb, expected_hsl):
+    console, buffer = make_console()
+    monkeypatch.setattr(ShowGradient, "console", console)
+    ShowGradient().run(color1, color2)
+    assert buffer.getvalue().count("48;2;") == 20
