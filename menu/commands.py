@@ -41,7 +41,7 @@ class ShowAllRepresentations(OneColorCommand):
 
 
 class ShowRBG(OneColorCommand):
-    label = "Show RBG"
+    label = "Show color RBG representations"
 
     def run(self, color=None) -> None:
         result = tuple((round(c*255) for c in color.rgb))
@@ -49,13 +49,18 @@ class ShowRBG(OneColorCommand):
 
 
 class ShowHSL(OneColorCommand):
-    label = "Show HSL"
+    label = "Show color HSL representations"
 
     def run(self, color=None) -> None:
         print(color.hsl)
 
 class ShowHex(OneColorCommand):
-    label = "Show Hex"
+    label = "Show color Hex representations"
 
     def run(self, color=None) -> None:
         print(color.hex)
+
+class ShowWeb(OneColorCommand):
+    label = "Show color web representations (if it exists)"
+    def run(self, color=None) -> None:
+        print(color.web)
