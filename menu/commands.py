@@ -44,7 +44,8 @@ class ShowRBG(OneColorCommand):
     label = "Show RBG"
 
     def run(self, color=None) -> None:
-        print(color.rgb)
+        result = tuple((round(c*255) for c in color.rgb))
+        print(result)
 
 
 class ShowHSL(OneColorCommand):
