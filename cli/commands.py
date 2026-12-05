@@ -64,7 +64,7 @@ class ShowHSL(OneColorCommand):
         hue = color.hue
         sat = color.saturation
         lum = color.luminance
-        result = (round(hue * 360), sat * 100, lum * 100)
+        result = (round(hue * 360), round(sat * 100), round(lum * 100))
         print(result)
 
 
