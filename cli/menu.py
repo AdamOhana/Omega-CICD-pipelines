@@ -2,8 +2,12 @@ from cli.commands import OneColorCommand, TwoColorCommand
 
 EXIT_KEY = "0"
 
+
 class Menu:
-    def __init__(self, commands: dict[str, OneColorCommand | TwoColorCommand]) -> None:
+    def __init__(
+            self,
+            commands: dict[str, OneColorCommand | TwoColorCommand],
+    ) -> None:
         self.commands = commands
 
     def _print_menu(self) -> None:
@@ -21,7 +25,8 @@ class Menu:
                 return
 
             if action not in self.commands.keys():
-                print(f"Invalid choice. Please choose from the available options...")
+                print("Invalid choice. "
+                      "Please choose from the available options...")
                 continue
 
             try:
