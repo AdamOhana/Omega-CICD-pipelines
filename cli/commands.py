@@ -95,6 +95,7 @@ class CheckHSLEquivalence(TwoColorCommand):
     def run(self, color1=None, color2=None) -> None:
         print(HSL_equivalence(color1, color2))
 
+
 class ShowComplementaryColor(OneColorCommand):
     label = "Show Complementary Color"
 
@@ -112,5 +113,5 @@ class ShowGradient(TwoColorCommand):
     def run(self, color1=None, color2=None) -> None:
         grad = list(color1.range_to(color2, 20))
         for c in grad:
-            show_color(self.console, Color(c), "")
+            show_color(self.console, c, "")
         print("")
