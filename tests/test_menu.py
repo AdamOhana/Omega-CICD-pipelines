@@ -26,3 +26,13 @@ def test_exit_immediately(monkeypatch):
     feed(monkeypatch, [EXIT_KEY])
     Menu({"1": cmd}).run()
     assert cmd.calls == 0
+
+
+def test_menu_lists_labels(monkeypatch, capsys):
+    commands = {"1": FakeCommand("First"), "2": FakeCommand("Second")}
+    feed(monkeypatch, [EXIT_KEY])
+    Menu(commands).run()
+    out = capsys.readouterr().out
+    assert "1: First" in out      # assumes the "key: label" format
+    assert "2: Second" in out
+
