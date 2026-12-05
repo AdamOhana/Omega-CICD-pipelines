@@ -35,14 +35,14 @@ class ShowAllRepresentations(OneColorCommand):
     label = "Show All Representations"
 
     def run(self, color=None) -> None:
-        ShowRBG().execute(color)
+        ShowRGB().execute(color)
         ShowHSL().execute(color)
         ShowHex().execute(color)
         ShowWeb().execute(color)
 
 
-class ShowRBG(OneColorCommand):
-    label = "Show color RBG representations"
+class ShowRGB(OneColorCommand):
+    label = "Show color RGB representations"
 
     def run(self, color=None) -> None:
         result = tuple((round(c * 255) for c in color.rgb))
