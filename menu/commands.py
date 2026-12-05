@@ -64,3 +64,11 @@ class ShowWeb(OneColorCommand):
     label = "Show color web representations (if it exists)"
     def run(self, color=None) -> None:
         print(color.web)
+
+class CheckRGBEquivalence(TwoColorCommand):
+    label = "Check RGB Equivalence"
+
+    def run(self, color1=None, color2=None) -> None:
+        c1 = Color(color1, equality=RGB_equivalence)
+        c2 = Color(color2, equality=RGB_equivalence)
+        print(c1 == c2)
