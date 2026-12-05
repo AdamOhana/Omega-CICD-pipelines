@@ -105,9 +105,11 @@ EQUALITY_CASES = [
 @pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
 def test_rgb_equality(capsys, color1, color2, expected_rgb, expected_hsl):
     CheckRGBEquivalence().execute(color1, color2)
-    assert capsys.readouterr().out.strip() == expected_rgb
+    assert capsys.readouterr().out.strip() == str(expected_rgb)
+
 
 @pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
-def test_rgb_equality(capsys, color1, color2, expected_rgb, expected_hsl):
+def test_hsl_equality(capsys, color1, color2, expected_rgb, expected_hsl):
     CheckHSLEquivalence().execute(color1, color2)
     assert capsys.readouterr().out.strip() == expected_hsl
+    assert capsys.readouterr().out.strip() == str(expected_hsl)
