@@ -68,3 +68,16 @@ def test_two_colors_execute(monkeypatch, capsys, name, rgb, hsl, hex_code,
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
     CheckRGBEquivalence().execute()
     assert capsys.readouterr().out.strip() == "True"
+
+@pytest.mark.parametrize(ARGS, COLORS, ids=IDS)
+def test_show_all_rep(capsys, name, rgb, hsl, hex_code, code):
+    ShowAllRepresentations().execute(Color(name))
+    output = capsys.readouterr().out
+    assert str(rgb) in output
+    assert str(hsl) in output
+    assert hex_code in output
+
+@pytest.mark.parametrize("color_input, expected", WEB_CASES)
+def test_show_web(capsys, color_input, expected):
+    ShowWeb().run(Color(color_input))
+    assert capsys.readouterr().out.strip().lower() == expected
