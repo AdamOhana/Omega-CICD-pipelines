@@ -1,0 +1,40 @@
+import io
+
+import pytest
+from colour import Color
+from rich.console import Console
+
+from cli.commands import (
+    CheckRGBEquivalence,
+    ShowAllRepresentations,
+    ShowHex,
+    ShowHSL,
+    show_color, ShowWeb,
+)
+
+# name, rgb, hsl, hex, code
+COLORS = [
+    ("red", (255, 0, 0), (0, 100, 50), "#ff0000", "48;2;255;0;0"),
+    ("blue", (0, 0, 255), (240, 100, 50), "#0000ff", "48;2;0;0;255"),
+    ("black", (0, 0, 0), (0, 0, 0), "#000000", "48;2;0;0;0"),
+    ("white", (255, 255, 255), (0, 0, 100), "#ffffff", "48;2;255;255;255"),
+    ("lightblue", (173, 216, 230), (195, 53, 79), "#add8e6",
+     "48;2;173;216;230"),
+]
+ARGS = "name, rgb, hsl, hex_code, code"
+IDS = [c[0] for c in COLORS]
+
+
+def make_console():
+    buffer = io.StringIO()
+    console = Console(file=buffer, force_terminal=True,
+                      color_system="truecolor")
+    return console, buffer
+
+
+@pytest.mark.parametrize(ARGS, COLORS, ids=IDS)
+def test_show_color(name, rgb, hsl, hex_code, code):
+    console, buffer = make_console()
+    show_color(console, Color(name), "")
+    assert code in buffer.getvalue()
+
