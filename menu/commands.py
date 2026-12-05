@@ -1,26 +1,49 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 from colour import Color
 
 
-class Command(ABC):
+class OneColorCommand(ABC):
     label: str
+    def execute(self, color=None) -> None:
+        if not color:
+            color = Color(input("What color do you want? "))
+        self.run(color)
 
-    def execute(self):
+    @abstractmethod
+    def run(self, color) -> None:
         pass
 
 
+class TwoColorCommand(ABC):
+    label: str
+    def execute(self, color1=None, color2=None) -> None:
+        if not color1:
+            color1 = Color(input("What color do you want? "))
+        if not color2:
+            color2 = Color(input("What color do you want? "))
+        self.run(color1, color2)
 
-class ShowRBG(Command):
+    @abstractmethod
+    def run(self, color1, color2) -> None:
+        pass
+
+class ShowAllRepresentations(OneColorCommand):
+    label = "Show All Representations"
+
+    def run(self, color=None) -> None:
+        ShowRBG().execute(color)
+        ShowHSL().execute(color)
+
+
+class ShowRBG(OneColorCommand):
     label = "Show RBG"
-    def execute(self, color=None) -> None:
-        if not color:
-            color = Color(input("What color do you want? "))
+
+    def run(self, color=None) -> None:
         print(color.rgb)
 
-class ShowHSL(Command):
+class ShowHSL(OneColorCommand):
     label = "Show HSL"
-    def execute(self, color=None) -> None:
-        if not color:
-            color = Color(input("What color do you want? "))
+
+    def run(self, color=None) -> None:
         print(color.hsl)
