@@ -84,3 +84,29 @@ def test_show_all_rep(capsys, name, rgb, hsl, hex_code, code):
 def test_show_web(capsys, color_input, expected):
     ShowWeb().run(Color(color_input))
     assert capsys.readouterr().out.strip().lower() == expected
+
+# color1, color2, expected RGB equality, expected HSL equality
+EQUALITY_CASES = [
+    (Color("red"), Color("#ff0000"), True, True),
+    (Color("#f00"), Color("#ff0000"), True, True),
+    (Color("blue"), Color("blue"), True, True),
+    (Color("lightblue"), Color("#add8e6"), True, True),
+    (Color("red"), Color("blue"), False, False),
+    (Color("blue"), Color("red"), False, False),
+    (Color("black"), Color("white"), False, False),
+    (Color("#ff0000"), Color("#fe0000"), False, False),
+    # RGB equal, HSL not: hue is meaningless for black, white, gray
+    (Color(hsl=(0.0, 0, 0)), Color(hsl=(0.5, 0, 0)), True, False),
+    (Color(hsl=(0.0, 0, 1)), Color(hsl=(0.5, 0, 1)), True, False),
+    (Color(hsl=(0.0, 0, 0.5)), Color(hsl=(0.7, 0, 0.5)), True, False),
+]
+
+@pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
+def test_rgb_equality(capsys, color1, color2, expected_rgb, expected_hsl):
+    CheckRGBEquivalence().execute(color1, color2)
+    assert capsys.readouterr().out.strip() == expected_rgb
+
+@pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
+def test_rgb_equality(capsys, color1, color2, expected_rgb, expected_hsl):
+    CheckHSLEquivalence().execute(color1, color2)
+    assert capsys.readouterr().out.strip() == expected_hsl
