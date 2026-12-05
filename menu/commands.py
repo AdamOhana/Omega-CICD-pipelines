@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from colour import Color
+from colour import Color, RGB_equivalence, HSL_equivalence
 
 
 class OneColorCommand(ABC):
@@ -52,7 +52,11 @@ class ShowHSL(OneColorCommand):
     label = "Show color HSL representations"
 
     def run(self, color=None) -> None:
-        print(color.hsl)
+        hue = color.hue
+        sat = color.saturation
+        lum = color.luminance
+        result = (round(hue*360), sat*100, lum*100)
+        print(result)
 
 class ShowHex(OneColorCommand):
     label = "Show color Hex representations"
@@ -79,3 +83,10 @@ class CheckHSLEquivalence(TwoColorCommand):
         c1 = Color(color1, equality=HSL_equivalence)
         c2 = Color(color2, equality=HSL_equivalence)
         print(c1 == c2)
+
+class ShowComplementaryColor(OneColorCommand):
+    label = "Show Complementary Color"
+    def run(self, color=None) -> None:
+        color.hue += 0.5
+        color.hue %= 1
+        ShowHSL().execute(color)
