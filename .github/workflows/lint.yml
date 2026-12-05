@@ -22,3 +22,6 @@ jobs:
 
     - name: lint-with-flake8
       run: python -m flake8 .
+
+    - name: Unit tests
+      run: python -m pytest -v
