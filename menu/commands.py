@@ -5,6 +5,7 @@ from colour import Color
 
 class OneColorCommand(ABC):
     label: str
+
     def execute(self, color=None) -> None:
         if not color:
             color = Color(input("What color do you want? "))
@@ -17,6 +18,7 @@ class OneColorCommand(ABC):
 
 class TwoColorCommand(ABC):
     label: str
+
     def execute(self, color1=None, color2=None) -> None:
         if not color1:
             color1 = Color(input("What color do you want? "))
@@ -28,12 +30,14 @@ class TwoColorCommand(ABC):
     def run(self, color1, color2) -> None:
         pass
 
+
 class ShowAllRepresentations(OneColorCommand):
     label = "Show All Representations"
 
     def run(self, color=None) -> None:
         ShowRBG().execute(color)
         ShowHSL().execute(color)
+        ShowHex().execute(color)
 
 
 class ShowRBG(OneColorCommand):
@@ -42,8 +46,15 @@ class ShowRBG(OneColorCommand):
     def run(self, color=None) -> None:
         print(color.rgb)
 
+
 class ShowHSL(OneColorCommand):
     label = "Show HSL"
 
     def run(self, color=None) -> None:
         print(color.hsl)
+
+class ShowHex(OneColorCommand):
+    label = "Show Hex"
+
+    def run(self, color=None) -> None:
+        print(color.hex)
