@@ -29,7 +29,7 @@ WEB_CASES = [
     ("black", "black"),
     ("white", "white"),
     ("lightblue", "lightblue"),
-    ("#ff0000", "red"),         # a hex input still resolves to its name
+    ("#ff0000", "red"),  # a hex input still resolves to its name
     # colors with no CSS name: .web falls back to hex
     ("#123456", "#123456"),
     ("#abcdef", "#abcdef"),
@@ -53,6 +53,7 @@ def test_show_color(name, rgb, hsl, hex_code, code):
     show_color(console, Color(name), "")
     assert code in buffer.getvalue()
 
+
 @pytest.mark.parametrize(ARGS, COLORS, ids=IDS)
 def test_one_color_execute(monkeypatch, capsys, name, rgb, hsl, hex_code,
                            code):
@@ -69,6 +70,7 @@ def test_two_colors_execute(monkeypatch, capsys, name, rgb, hsl, hex_code,
     CheckRGBEquivalence().execute()
     assert capsys.readouterr().out.strip() == "True"
 
+
 @pytest.mark.parametrize(ARGS, COLORS, ids=IDS)
 def test_show_all_rep(capsys, name, rgb, hsl, hex_code, code):
     ShowAllRepresentations().execute(Color(name))
@@ -76,6 +78,7 @@ def test_show_all_rep(capsys, name, rgb, hsl, hex_code, code):
     assert str(rgb) in output
     assert str(hsl) in output
     assert hex_code in output
+
 
 @pytest.mark.parametrize("color_input, expected", WEB_CASES)
 def test_show_web(capsys, color_input, expected):
