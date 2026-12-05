@@ -38,6 +38,7 @@ class ShowAllRepresentations(OneColorCommand):
         ShowRBG().execute(color)
         ShowHSL().execute(color)
         ShowHex().execute(color)
+        ShowWeb().execute(color)
 
 
 class ShowRBG(OneColorCommand):
@@ -98,6 +99,7 @@ class ShowComplementaryColor(OneColorCommand):
         color.hue += 0.5
         color.hue %= 1
         ShowHSL().execute(color)
+
 
 class ShowGradient(TwoColorCommand):
     label = "Show Gradient Color"
