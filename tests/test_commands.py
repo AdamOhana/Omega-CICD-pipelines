@@ -5,11 +5,10 @@ from colour import Color
 from rich.console import Console
 
 from cli.commands import (
-    CheckRGBEquivalence,
-    ShowAllRepresentations,
-    ShowHex,
-    ShowHSL,
-    show_color, ShowWeb,
+    CheckRGBEquivalence, ShowAllRepresentations,
+    ShowHex, show_color,
+    ShowWeb, CheckHSLEquivalence,
+    ShowComplementaryColor, ShowGradient,
 )
 
 # name, rgb, hsl, hex, code
@@ -85,6 +84,7 @@ def test_show_web(capsys, color_input, expected):
     ShowWeb().run(Color(color_input))
     assert capsys.readouterr().out.strip().lower() == expected
 
+
 # color1, color2, expected RGB equality, expected HSL equality
 EQUALITY_CASES = [
     (Color("red"), Color("#ff0000"), True, True),
@@ -100,6 +100,7 @@ EQUALITY_CASES = [
     (Color(hsl=(0.0, 0, 1)), Color(hsl=(0.5, 0, 1)), True, False),
     (Color(hsl=(0.0, 0, 0.5)), Color(hsl=(0.7, 0, 0.5)), True, False),
 ]
+
 
 @pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
 def test_rgb_equality(capsys, color1, color2, expected_rgb, expected_hsl):
