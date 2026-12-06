@@ -79,7 +79,10 @@ def test_show_all_rep(capsys, name, rgb, hsl, hex_code, code):
     assert hex_code in output
 
 
-@pytest.mark.parametrize("color_input, expected", WEB_CASES)
+@pytest.mark.parametrize(
+    "color_input, expected",
+    WEB_CASES
+)
 def test_show_web(capsys, color_input, expected):
     ShowWeb().run(Color(color_input))
     assert capsys.readouterr().out.strip().lower() == expected
@@ -102,13 +105,19 @@ EQUALITY_CASES = [
 ]
 
 
-@pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
+@pytest.mark.parametrize(
+    "color1, color2, expected_rgb, expected_hsl",
+    EQUALITY_CASES
+)
 def test_rgb_equality(capsys, color1, color2, expected_rgb, expected_hsl):
     CheckRGBEquivalence().execute(color1, color2)
     assert capsys.readouterr().out.strip() == str(expected_rgb)
 
 
-@pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
+@pytest.mark.parametrize(
+    "color1, color2, expected_rgb, expected_hsl",
+    EQUALITY_CASES
+)
 def test_hsl_equality(capsys, color1, color2, expected_rgb, expected_hsl):
     CheckHSLEquivalence().execute(color1, color2)
     assert capsys.readouterr().out.strip() == str(expected_hsl)
@@ -128,16 +137,24 @@ COMPLEMENT_CASES = [
 ]
 
 
-@pytest.mark.parametrize("color, complementary", COMPLEMENT_CASES)
+@pytest.mark.parametrize(
+    "color, complementary",
+    COMPLEMENT_CASES
+)
 def test_complement_swatch(monkeypatch, color, complementary):
     console, buffer = make_console()
-    monkeypatch.setattr(ShowComplementaryColor, "console", console)
+    monkeypatch.setattr(ShowComplementaryColor,
+                        "console", console)
     ShowComplementaryColor().run(color)
     assert complementary in buffer.getvalue()
 
 
-@pytest.mark.parametrize("color1, color2, expected_rgb, expected_hsl", EQUALITY_CASES)
-def test_gradient_count(monkeypatch, color1, color2, expected_rgb, expected_hsl):
+@pytest.mark.parametrize(
+    "color1, color2, expected_rgb, expected_hsl",
+    EQUALITY_CASES
+)
+def test_gradient_count(monkeypatch, color1, color2,
+                        expected_rgb, expected_hsl):
     console, buffer = make_console()
     monkeypatch.setattr(ShowGradient, "console", console)
     ShowGradient().run(color1, color2)

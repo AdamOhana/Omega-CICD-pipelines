@@ -16,7 +16,8 @@ class FakeCommand:
 
 
 def feed(monkeypatch, answers):
-    """Fake the user's typing. Always end with EXIT_KEY or the loop never stops."""
+    """Fake the user's typing.
+    Always end with EXIT_KEY or the loop never stops."""
     it = iter(answers)
     monkeypatch.setattr("builtins.input", lambda _: next(it))
 
